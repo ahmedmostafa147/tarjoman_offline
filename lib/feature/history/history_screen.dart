@@ -69,6 +69,11 @@ class _HistoryScreenState extends State<HistoryScreen>
             items: textHistory,
             itemBuilder: (context, item) => HistoryItemCard(item: item),
           ),
+
+          HistoryListView<TranslationModel>(
+            items: textHistory,
+            itemBuilder: (context, item) => HistoryItemCard(item: item),
+          ),
         ],
       ),
     );

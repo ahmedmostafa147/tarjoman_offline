@@ -28,7 +28,7 @@ Future<void> setupLocator() async {
 
   getIt.registerFactory<TranslationCubit>(
     () =>
-        TranslationCubit(getIt<TranslationService>(), getIt<StorageService>()),
+        TranslationCubit(getIt<TranslationService>(), getIt<StorageService>() , getIt<SpeechToTextService>()),
   );
 
   // Register the TranslatorCubit

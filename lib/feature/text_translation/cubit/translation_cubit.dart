@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tarjoman_offline/core/services/speech_to_text_service.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../core/models/translation_model.dart';
@@ -11,13 +12,17 @@ part 'translation_state.dart';
 
 class TranslationCubit extends Cubit<TranslationState> {
   final TranslationService translationService;
-  final StorageService storageService; // Injected StorageService
+  final StorageService storageService;
+  final SpeechToTextService speechService;
 
   // Create a subscription variable
   late final StreamSubscription<List<String>> _modelsSubscription;
 
-  TranslationCubit(this.translationService, this.storageService)
-    : super(TranslationInitial()) {
+  TranslationCubit(
+    this.translationService,
+    this.storageService,
+    this.speechService,
+  ) : super(TranslationInitial()) {
     _initialize();
     // Subscribe to the stream from the service
     _modelsSubscription = translationService.downloadedModelsStream.listen((
@@ -54,6 +59,14 @@ class TranslationCubit extends Cubit<TranslationState> {
         downloadingModels: [],
       ),
     );
+  }
+
+  Future<void> speak(String text, String languageCode) async {
+    try {
+      await speechService.speak(text, languageCode);
+    } catch (e) {
+      emit(TranslationError(" $e"));
+    }
   }
 
   // The custom _loadHistory and _saveHistory methods are now REMOVED.
@@ -104,15 +117,20 @@ class TranslationCubit extends Cubit<TranslationState> {
     }
   }
 
+
   Future<void> translateText(String text) async {
-    if (text.trim().isEmpty) return;
+    if (text.trim().isEmpty) {
+      // Clear translation if input is empty
+      if (state is TranslationLoaded) {
+        emit((state as TranslationLoaded).copyWith(translatedText: ''));
+      }
+      return;
+    }
     if (state is! TranslationLoaded) return;
     final currentState = state as TranslationLoaded;
 
-    emit(TranslationLoading());
 
     try {
-      // Model download check... (This logic is correct and remains unchanged)
       final isSourceDownloaded = await translationService.isModelDownloaded(
         currentState.sourceLanguage,
       );
@@ -122,6 +140,8 @@ class TranslationCubit extends Cubit<TranslationState> {
 
       if (!isSourceDownloaded || !isTargetDownloaded) {
         emit(TranslationError('يجب تنزيل حزم اللغات أولاً.'));
+        // Revert to previous loaded state by re-emitting it
+        // This ensures the UI doesn't get stuck on an error state
         emit(currentState);
         return;
       }
@@ -143,7 +163,6 @@ class TranslationCubit extends Cubit<TranslationState> {
       );
 
       final newHistory = [translation, ...currentState.history];
-      // Save history using StorageService
       await storageService.saveTextHistory(newHistory);
 
       emit(
@@ -154,6 +173,7 @@ class TranslationCubit extends Cubit<TranslationState> {
       );
     } catch (e) {
       emit(TranslationError(e.toString()));
+      // Revert on error
       emit(currentState);
     }
   }

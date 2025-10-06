@@ -1,6 +1,7 @@
-// lib/feature/translator/cubit/translator_cubit.dart
+// lib/feature/voice_translation/cubit/translator_cubit.dart
 
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,6 +9,7 @@ import 'package:tarjoman_offline/core/constants/app_constants.dart';
 import 'package:tarjoman_offline/core/services/speech_to_text_service.dart';
 import 'package:tarjoman_offline/core/services/storage_service.dart';
 import 'package:tarjoman_offline/core/services/translation_service.dart';
+import 'package:tarjoman_offline/feature/text_translation/cubit/translation_cubit.dart';
 
 part 'translator_state.dart';
 
@@ -27,11 +29,19 @@ class TranslatorCubit extends Cubit<TranslatorState> {
     _modelsSubscription = _translationService.downloadedModelsStream.listen((
       models,
     ) {
-      emit(state.copyWith(downloadedModels: models));
+      if (state is TranslationLoaded) {
+        // Note: This should ideally be checking its own state type
+        emit(state.copyWith(downloadedModels: models));
+      }
     });
   }
 
   Future<void> _initialize() async {
+    log('[TranslatorCubit] Initializing...');
+
+    // بدء تهيئة خدمة الصوت في الخلفية
+    _speechService.initialize();
+
     final sourceLang = _storageService.loadString(
       AppConstants.voiceSourceLanguageKey,
       AppConstants.defaultVoiceSourceLanguage,
@@ -50,37 +60,38 @@ class TranslatorCubit extends Cubit<TranslatorState> {
         downloadedModels: downloaded,
       ),
     );
+    log('[TranslatorCubit] Initialization complete.');
   }
 
   void toggleListening() {
     if (state.isListening) {
       _speechService.stopListening();
+      // تحديث الحالة فورًا عند الإيقاف
       emit(state.copyWith(isListening: false));
     } else {
       emit(
         state.copyWith(isListening: true, originalText: '', translatedText: ''),
       );
+
       _speechService.startListening(
-        localeId:
-            '${state.sourceLanguage}_${_getCountryCode(state.sourceLanguage)}',
         onResult: (text) {
-          emit(state.copyWith(originalText: text));
-          _translateAndSpeak(text);
+          if (text.isNotEmpty) {
+            // تحديث النص وإيقاف حالة الاستماع بعد الحصول على النتيجة
+            emit(state.copyWith(originalText: text, isListening: false));
+            _translateAndSpeak(text);
+          }
         },
-        // Callback to update UI when listening status changes
         onListeningStatusChanged: () {
+          // يتم استدعاؤها من الخدمة عند بدء أو إيقاف الاستماع الفعلي
           if (state.isListening != _speechService.isListening) {
             emit(state.copyWith(isListening: _speechService.isListening));
           }
         },
+        onError: (error) {
+          emit(state.copyWith(isListening: false));
+        },
       );
     }
-  }
-
-  String _getCountryCode(String langCode) {
-    // This is a simplification. A real app might need a more robust mapping.
-    const map = {'en': 'US', 'ar': 'SA', 'fr': 'FR', 'es': 'ES', 'de': 'DE'};
-    return map[langCode] ?? langCode.toUpperCase();
   }
 
   Future<void> _translateAndSpeak(String text) async {
@@ -95,7 +106,6 @@ class TranslatorCubit extends Cubit<TranslatorState> {
       emit(state.copyWith(translatedText: translated));
       await _speechService.speak(translated, state.targetLanguage);
     } catch (e) {
-      // Handle error, maybe emit a new state
       emit(state.copyWith(translatedText: "Error: ${e.toString()}"));
     }
   }

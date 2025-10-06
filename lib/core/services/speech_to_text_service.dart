@@ -1,79 +1,95 @@
 // lib/core/services/speech_to_text_service.dart
-
 import 'dart:developer';
-
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:speech_to_text/speech_to_text.dart' as stt;
+import 'package:vosk_flutter_2/vosk_flutter_2.dart';
 
 class SpeechToTextService {
-  final stt.SpeechToText _speech = stt.SpeechToText();
   final FlutterTts _tts = FlutterTts();
-  bool _isInitialized = false;
+  final VoskFlutterPlugin _vosk = VoskFlutterPlugin.instance();
 
-  /// Initializes the STT service without requesting permissions.
-  /// Returns available locales if successful.
-  Future<List<stt.LocaleName>> initialize() async {
-    // Initialize only once
-    if (_isInitialized) {
-      return await _speech.locales();
+  Model? _model;
+  Recognizer? _recognizer;
+  SpeechService? _speechService;
+
+  bool _isServiceReady = false;
+  bool _isListening = false;
+  bool get isListening => _isListening;
+
+  Future<void> initialize() async {
+    if (_isServiceReady) return;
+    log('[VoskService] Initializing...');
+
+    try {
+      final hasPermission = await _requestPermission();
+      if (!hasPermission) throw Exception('Microphone permission denied.');
+
+      // --- هذا هو التغيير الرئيسي ---
+      // 1. استخدام ModelLoader لتحميل وفك ضغط النموذج من الـ assets
+      final modelLoader = ModelLoader();
+      final modelPath = await modelLoader.loadFromAssets('assets/models/vosk-model-small-ar-0.4.zip');
+      log('[VoskService] Model unzipped to temporary path: $modelPath');
+      
+      // 2. استخدام المسار المؤقت لإنشاء النموذج
+      _model = await _vosk.createModel(modelPath);
+      // -----------------------------
+      
+      _recognizer = await _vosk.createRecognizer(model: _model!, sampleRate: 16000);
+      _speechService = await _vosk.initSpeechService(_recognizer!);
+
+      _isServiceReady = true;
+      log('[VoskService] Initialization complete. Service is READY.');
+    } catch (e) {
+      log('[VoskService] Initialization FAILED: ${e.toString()}');
     }
-
-    final isAvailable = await _speech.initialize(
-      onStatus: (status) => log('[STT Status]: $status'),
-      onError: (error) => log('[STT Error]: $error'),
-    );
-
-    if (isAvailable) {
-      _isInitialized = true;
-      return await _speech.locales();
-    }
-    return [];
   }
 
-  /// Starts listening for speech after ensuring permission is granted.
-  Future<void> startListening({
-    required String localeId,
+  void startListening({
     required Function(String text) onResult,
     required Function() onListeningStatusChanged,
-  }) async {
-    final hasPermission = await _requestPermission();
-    if (!hasPermission || !_speech.isAvailable || _speech.isListening) {
+    required Function(String error) onError,
+  }) {
+    if (!_isServiceReady) {
+      const errorMsg = 'Vosk service is not ready.';
+      log('[VoskService] $errorMsg');
+      onError(errorMsg);
       return;
     }
+    if (_isListening) return;
 
-    _speech.listen(
-      localeId: localeId,
-      onResult: (result) {
-        if (result.finalResult) {
-          onResult(result.recognizedWords);
-        }
-      },
-    );
+    log('[VoskService] Starting speech stream...');
+    _isListening = true;
     onListeningStatusChanged();
+
+    _speechService?.start().then((_) {
+      _speechService?.onResult().listen((result) {
+        if (result.isNotEmpty) {
+          log('[VoskService] Final result received: "$result"');
+          onResult(result);
+        }
+      });
+    }).catchError((e) {
+      log('[VoskService] Error starting speech stream: $e');
+      onError(e.toString());
+      _isListening = false;
+      onListeningStatusChanged();
+    });
   }
 
-  /// Stops the listening process.
   void stopListening() {
-    if (_speech.isListening) {
-      _speech.stop();
-    }
-  }
-
-  bool get isListening => _speech.isListening;
-
-  Future<void> speak(String text, String languageCode) async {
-    await _tts.setLanguage(languageCode);
-    await _tts.speak(text);
-  }
-
-  Future<bool> hasArabicVoice() async {
-    final voices = await _tts.getVoices;
-    return voices.any((v) => v.toString().toLowerCase().contains("ar"));
+    if (!_isListening) return;
+    log('[VoskService] Stopping speech stream.');
+    _speechService?.stop();
+    _isListening = false;
   }
 
   Future<bool> _requestPermission() async {
     final status = await Permission.microphone.request();
     return status.isGranted;
+  }
+
+  Future<void> speak(String text, String languageCode) async {
+    await _tts.setLanguage(languageCode);
+    await _tts.speak(text);
   }
 }

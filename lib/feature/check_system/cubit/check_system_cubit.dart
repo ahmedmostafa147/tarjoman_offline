@@ -34,16 +34,16 @@ class CheckSystemCubit extends Cubit<CheckSystemState> {
     await Future.delayed(const Duration(milliseconds: 500));
 
     // --- Check 1: Permissions & STT Service ---
-    final locales = await _speechService.initialize();
-    _updateCheckStatus(
-      0,
-      locales.isNotEmpty ? CheckStatus.success : CheckStatus.failure,
-    );
+    // final locales = await _speechService.initialize();
+    // _updateCheckStatus(
+    //   0,
+    //   locales.isNotEmpty ? CheckStatus.success : CheckStatus.failure,
+    // );
 
-    if (locales.isEmpty) {
-      emit(state.copyWith(status: CheckSystemStatus.needsSetup));
-      return;
-    }
+    // if (locales.isEmpty) {
+    //   emit(state.copyWith(status: CheckSystemStatus.needsSetup));
+    //   return;
+    // }
     await Future.delayed(const Duration(milliseconds: 500));
 
     // --- Check 2: Default Models ---

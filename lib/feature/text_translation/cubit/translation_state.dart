@@ -1,10 +1,10 @@
+// lib/feature/text_translation/cubit/translation_state.dart
+
 part of 'translation_cubit.dart';
 
 abstract class TranslationState {}
 
 class TranslationInitial extends TranslationState {}
-
-class TranslationLoading extends TranslationState {}
 
 class TranslationLoaded extends TranslationState {
   final String sourceLanguage;
@@ -46,4 +46,3 @@ class TranslationError extends TranslationState {
   final String message;
   TranslationError(this.message);
 }
-

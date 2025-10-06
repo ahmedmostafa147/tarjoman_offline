@@ -1,34 +1,38 @@
 name: tarjoman_offline
 description: "Tranlation App"
-publish_to: 'none' 
+publish_to: "none"
 
 version: 1.0.0+1
 
 environment:
   sdk: ^3.8.1
 
-
 dependencies:
   flutter:
     sdk: flutter
 
-  #translation packges
+  #Translation & Voice packges
   flutter_tts: ^4.2.3
   google_mlkit_translation: ^0.13.0
-  speech_to_text: ^7.3.0
+  vosk_flutter_2: ^1.0.5
 
-  #state mangements packages
+  #State Management packages
   flutter_bloc: ^9.1.1
   equatable: ^2.0.7
 
   #handler packages
-  permission_handler: ^12.0.1 
   connectivity_plus: ^7.0.0
+  intl: ^0.20.2
+
+  #Local Storage
   shared_preferences: ^2.5.3
+
+  #Service Locator
   get_it: ^8.2.0
+
+  #UI/UX
   flutter_screenutil: ^5.9.3
   share_plus: ^12.0.0
-  intl: ^0.20.2
 
 dev_dependencies:
   flutter_launcher_icons: "^0.14.4"
@@ -43,14 +47,12 @@ flutter_launcher_icons:
   image_path: "assets/images/logo_dark.png"
 
 flutter:
-
-
   uses-material-design: true
 
   assets:
     - assets/fonts/
     - assets/images/
-
+    - assets/model/
 
   fonts:
     - family: Cairo
