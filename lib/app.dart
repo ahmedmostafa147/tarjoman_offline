@@ -1,15 +1,11 @@
-// lib/app.dart
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:test_offline_ml/feature/setting/cubit/settings_cubit.dart';
-import 'package:test_offline_ml/feature/splash_screen/cubit/splash_cubit.dart';
-import 'package:test_offline_ml/feature/splash_screen/screen/splash_screen.dart';
-import 'package:test_offline_ml/feature/text_translation/cubit/translation_cubit.dart';
+import 'feature/setting/cubit/settings_cubit.dart';
+import 'feature/splash_screen/screen/splash_screen.dart';
+import 'feature/text_translation/cubit/translation_cubit.dart';
 import 'package:test_offline_ml/feature/voice_translation/cubit/translator_cubit.dart'; // <-- إضافة جديدة
 import 'core/theme/cubit/theme_cubit.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'shared/widgets/main_navigation.dart';
 import 'service_locator.dart';
 
 class TranslatorApp extends StatelessWidget {
@@ -23,9 +19,6 @@ class TranslatorApp extends StatelessWidget {
         BlocProvider(create: (context) => getIt<TranslationCubit>()),
         BlocProvider(create: (context) => getIt<TranslatorCubit>()),
         BlocProvider(create: (context) => getIt<SettingsCubit>()),
-        BlocProvider(
-          create: (context) => getIt<SplashCubit>(),
-        ), // <-- إضافة جديدة
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812),

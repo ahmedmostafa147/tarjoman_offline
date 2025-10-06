@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:test_offline_ml/core/services/storage_service.dart';
+
+import '../../services/storage_service.dart';
 import '../app_theme.dart';
 
 part 'theme_state.dart';

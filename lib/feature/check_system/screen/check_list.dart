@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_offline_ml/feature/splash_screen/cubit/splash_cubit.dart';
+import 'package:test_offline_ml/feature/check_system/cubit/check_system_cubit.dart';
 
 class CheckList extends StatelessWidget {
   const CheckList({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<SplashCubit, SplashState>(
+    return BlocBuilder<CheckSystemCubit, CheckSystemState>(
       builder: (context, state) {
         if (state.checkResults.isEmpty) {
           return const SizedBox.shrink();

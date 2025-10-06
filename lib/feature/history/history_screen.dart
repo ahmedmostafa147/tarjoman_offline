@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:test_offline_ml/core/constants/supported_languages.dart';
-import 'package:test_offline_ml/feature/setting/widget/history_list_view.dart';
-import 'package:test_offline_ml/feature/text_translation/cubit/translation_cubit.dart';
+import '../../core/constants/supported_languages.dart';
+import '../setting/widget/history_list_view.dart';
+import '../text_translation/cubit/translation_cubit.dart';
 import '../../../core/models/translation_model.dart';
 
 class HistoryScreen extends StatefulWidget {

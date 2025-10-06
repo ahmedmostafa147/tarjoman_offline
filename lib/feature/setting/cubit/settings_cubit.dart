@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:test_offline_ml/core/constants/supported_languages.dart';
+import '../../../core/constants/supported_languages.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/services/translation_service.dart';
 

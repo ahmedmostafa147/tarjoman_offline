@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:test_offline_ml/app.dart';
-import 'package:test_offline_ml/service_locator.dart';
+import 'app.dart';
+import 'service_locator.dart';
 
 Future<void> main() async {
   // Ensure that the Flutter binding is initialized before calling native code.

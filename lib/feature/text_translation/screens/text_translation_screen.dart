@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../widgets/language_selector.dart';
+
 import '../../../core/constants/app_constants.dart';
 import '../cubit/translation_cubit.dart';
 import '../widgets/input_section.dart';
+import '../widgets/language_selector.dart';
 import '../widgets/translation_card.dart';
 
 class TextTranslationScreen extends StatefulWidget {

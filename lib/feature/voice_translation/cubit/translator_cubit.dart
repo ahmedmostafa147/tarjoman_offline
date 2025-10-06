@@ -1,10 +1,11 @@
 // lib/feature/translator/cubit/translator_cubit.dart
 
 import 'dart:async';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:test_offline_ml/core/constants/app_constants.dart';
-import 'package:test_offline_ml/core/services/speect_to_text_service.dart';
+import 'package:test_offline_ml/core/services/speech_to_text_service.dart';
 import 'package:test_offline_ml/core/services/storage_service.dart';
 import 'package:test_offline_ml/core/services/translation_service.dart';
 
@@ -60,13 +61,17 @@ class TranslatorCubit extends Cubit<TranslatorState> {
         state.copyWith(isListening: true, originalText: '', translatedText: ''),
       );
       _speechService.startListening(
-        // speech_to_text uses locale format like 'en_US'
-        // We can create a helper to map 'en' -> 'en_US' if needed
         localeId:
             '${state.sourceLanguage}_${_getCountryCode(state.sourceLanguage)}',
         onResult: (text) {
-          emit(state.copyWith(originalText: text, isListening: false));
+          emit(state.copyWith(originalText: text));
           _translateAndSpeak(text);
+        },
+        // Callback to update UI when listening status changes
+        onListeningStatusChanged: () {
+          if (state.isListening != _speechService.isListening) {
+            emit(state.copyWith(isListening: _speechService.isListening));
+          }
         },
       );
     }
@@ -94,8 +99,6 @@ class TranslatorCubit extends Cubit<TranslatorState> {
       emit(state.copyWith(translatedText: "Error: ${e.toString()}"));
     }
   }
-
-  // --- Language Selection Methods ---
 
   void setSourceLanguage(String code) {
     _storageService.saveString(AppConstants.voiceSourceLanguageKey, code);

@@ -6,7 +6,7 @@ class TitleAnimation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-     return TweenAnimationBuilder<double>(
+    return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0.0, end: 1.0),
       duration: const Duration(milliseconds: 600),
       curve: Curves.easeOut,
@@ -16,7 +16,7 @@ class TitleAnimation extends StatelessWidget {
           child: Transform.translate(
             offset: Offset(0, 20 * (1 - value)),
             child: Text(
-              'المترجم الفوري',
+              'Tarjoman Offline',
               style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                 fontWeight: FontWeight.bold,
                 fontSize: 32.sp,

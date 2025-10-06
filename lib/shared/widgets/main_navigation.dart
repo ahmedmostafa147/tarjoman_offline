@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:test_offline_ml/feature/history/history_screen.dart';
-import 'package:test_offline_ml/feature/setting/screen/setting_screen.dart';
-import 'package:test_offline_ml/feature/text_translation/screens/text_translation_screen.dart';
-import 'package:test_offline_ml/feature/voice_translation/screen/transator_screen.dart';
+import 'package:test_offline_ml/feature/check_system/screen/check_system_screen.dart';
+import '../../feature/history/history_screen.dart';
+import '../../feature/setting/screen/setting_screen.dart';
+import '../../feature/text_translation/screens/text_translation_screen.dart';
+import '../../feature/voice_translation/screen/transator_screen.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -21,6 +22,7 @@ class _MainNavigationState extends State<MainNavigation> {
     TextTranslationScreen(),
     TranslatorScreen(),
     HistoryScreen(),
+    CheckSystemScreen(),
     SettingsScreen(),
   ];
 
@@ -64,6 +66,10 @@ class _MainNavigationState extends State<MainNavigation> {
             icon: Icon(Icons.history_outlined),
             activeIcon: Icon(Icons.history),
             label: 'السجل',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.checklist_rtl_outlined),
+            label: 'الفحص',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.settings_outlined),

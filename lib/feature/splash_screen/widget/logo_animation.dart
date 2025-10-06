@@ -21,24 +21,26 @@ class LogoAnimation extends StatelessWidget {
               gradient: LinearGradient(
                 colors: isDark
                     ? [const Color(0xFF00D4FF), const Color(0xFF0099CC)]
-                    : [const Color(0xFF1E88E5), const Color(0xFF1565C0)],
+                    : [const Color.fromARGB(255, 25, 79, 126), const Color(0xFF1565C0)],
               ),
               boxShadow: [
                 BoxShadow(
                   color:
                       (isDark
-                              ? const Color(0xFF00D4FF)
-                              : const Color(0xFF1E88E5))
+                              ? const Color.fromARGB(255, 17, 47, 53)
+                              : const Color.fromARGB(255, 47, 94, 136))
                           .withOpacity(0.3),
                   blurRadius: 30,
                   spreadRadius: 5,
                 ),
               ],
             ),
-            child: Icon(
-              Icons.translate_rounded,
-              size: 64.sp,
-              color: Colors.white,
+            child: Image.asset(
+              isDark
+                  ? 'assets/images/logo.png'
+                  : 'assets/images/logo.png',
+              width: 100.w,
+              height: 100.w,
             ),
           ),
         );

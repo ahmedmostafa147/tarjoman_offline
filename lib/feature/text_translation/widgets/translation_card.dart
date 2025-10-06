@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:share_plus/share_plus.dart';
+
 import '../../../core/constants/supported_languages.dart';
 
 class TranslationCard extends StatelessWidget {
