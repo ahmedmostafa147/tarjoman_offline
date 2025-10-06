@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:test_offline_ml/core/constants/app_constants.dart';
 import 'package:test_offline_ml/feature/text_translation/cubit/translation_cubit.dart';
 import 'package:test_offline_ml/feature/text_translation/widgets/language_selector.dart';
-import 'package:test_offline_ml/feature/translator/cubit/translator_cubit.dart';
+import 'package:test_offline_ml/feature/voice_translation/cubit/translator_cubit.dart';
 
 class TranslatorScreen extends StatelessWidget {
   const TranslatorScreen({super.key});

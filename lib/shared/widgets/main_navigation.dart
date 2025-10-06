@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:test_offline_ml/feature/history/history_screen.dart';
 import 'package:test_offline_ml/feature/setting/screen/setting_screen.dart';
 import 'package:test_offline_ml/feature/text_translation/screens/text_translation_screen.dart';
-import 'package:test_offline_ml/feature/translator/screen/transator_screen.dart';
+import 'package:test_offline_ml/feature/voice_translation/screen/transator_screen.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
