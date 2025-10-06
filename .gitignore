@@ -10,7 +10,6 @@
 .history
 .svn/
 .swiftpm/
-.model/
 migrate_working_dir/
 
 # IntelliJ related
@@ -45,3 +44,4 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 assets/model/vosk-model-ar-mgb2-0.4.zip
+assets/model/

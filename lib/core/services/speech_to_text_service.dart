@@ -9,7 +9,7 @@ class SpeechToTextService {
   final VoskFlutterPlugin _vosk = VoskFlutterPlugin.instance();
 
   Model? _model;
-  Recognizer? _recognizer;
+  Recognizer? recognizer;
   SpeechService? _speechService;
 
   bool _isServiceReady = false;
@@ -27,15 +27,20 @@ class SpeechToTextService {
       // --- هذا هو التغيير الرئيسي ---
       // 1. استخدام ModelLoader لتحميل وفك ضغط النموذج من الـ assets
       final modelLoader = ModelLoader();
-      final modelPath = await modelLoader.loadFromAssets('assets/models/vosk-model-small-ar-0.4.zip');
+      final modelPath = await modelLoader.loadFromAssets(
+        'assets/model/vosk-model-ar-mgb2-0.4.zip',
+      );
       log('[VoskService] Model unzipped to temporary path: $modelPath');
-      
+
       // 2. استخدام المسار المؤقت لإنشاء النموذج
       _model = await _vosk.createModel(modelPath);
       // -----------------------------
-      
-      _recognizer = await _vosk.createRecognizer(model: _model!, sampleRate: 16000);
-      _speechService = await _vosk.initSpeechService(_recognizer!);
+
+      recognizer = await _vosk.createRecognizer(
+        model: _model!,
+        sampleRate: 16000,
+      );
+      _speechService = await _vosk.initSpeechService(recognizer!);
 
       _isServiceReady = true;
       log('[VoskService] Initialization complete. Service is READY.');
@@ -61,19 +66,22 @@ class SpeechToTextService {
     _isListening = true;
     onListeningStatusChanged();
 
-    _speechService?.start().then((_) {
-      _speechService?.onResult().listen((result) {
-        if (result.isNotEmpty) {
-          log('[VoskService] Final result received: "$result"');
-          onResult(result);
-        }
-      });
-    }).catchError((e) {
-      log('[VoskService] Error starting speech stream: $e');
-      onError(e.toString());
-      _isListening = false;
-      onListeningStatusChanged();
-    });
+    _speechService
+        ?.start()
+        .then((_) {
+          _speechService?.onResult().listen((result) {
+            if (result.isNotEmpty) {
+              log('[VoskService] Final result received: "$result"');
+              onResult(result);
+            }
+          });
+        })
+        .catchError((e) {
+          log('[VoskService] Error starting speech stream: $e');
+          onError(e.toString());
+          _isListening = false;
+          onListeningStatusChanged();
+        });
   }
 
   void stopListening() {
