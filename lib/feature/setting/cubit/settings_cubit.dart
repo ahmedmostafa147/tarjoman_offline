@@ -1,20 +1,18 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../core/constants/supported_languages.dart';
-import '../../../../core/services/storage_service.dart';
+
 import '../../../../core/services/translation_service.dart';
+import '../../../core/constants/supported_languages.dart';
 
 part 'settings_state.dart';
 
 class SettingsCubit extends Cubit<SettingsState> {
   final TranslationService _translationService;
-  final StorageService _storageService;
 
   late final StreamSubscription<List<String>> _modelsSubscription;
 
-  SettingsCubit(this._translationService, this._storageService)
-    : super(SettingsInitial()) {
+  SettingsCubit(this._translationService) : super(SettingsInitial()) {
     loadDownloadedModels();
     _modelsSubscription = _translationService.downloadedModelsStream.listen((
       models,

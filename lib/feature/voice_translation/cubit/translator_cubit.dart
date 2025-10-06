@@ -4,10 +4,10 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:test_offline_ml/core/constants/app_constants.dart';
-import 'package:test_offline_ml/core/services/speech_to_text_service.dart';
-import 'package:test_offline_ml/core/services/storage_service.dart';
-import 'package:test_offline_ml/core/services/translation_service.dart';
+import 'package:tarjoman_offline/core/constants/app_constants.dart';
+import 'package:tarjoman_offline/core/services/speech_to_text_service.dart';
+import 'package:tarjoman_offline/core/services/storage_service.dart';
+import 'package:tarjoman_offline/core/services/translation_service.dart';
 
 part 'translator_state.dart';
 

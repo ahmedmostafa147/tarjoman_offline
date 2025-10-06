@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:test_offline_ml/feature/check_system/cubit/check_system_cubit.dart';
-import 'package:test_offline_ml/shared/widgets/main_navigation.dart';
+
+import '../../../shared/widgets/main_navigation.dart';
+import '../cubit/check_system_cubit.dart';
 
 class LanguageSetupScreen extends StatelessWidget {
   const LanguageSetupScreen({super.key});

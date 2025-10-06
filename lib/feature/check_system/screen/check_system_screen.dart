@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:test_offline_ml/feature/check_system/screen/check_list.dart';
-import 'package:test_offline_ml/feature/check_system/screen/setup_setting.dart';
+import 'check_list.dart';
+import 'setup_setting.dart';
 
 class CheckSystemScreen extends StatelessWidget {
   const CheckSystemScreen({super.key});

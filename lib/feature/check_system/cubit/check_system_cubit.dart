@@ -1,8 +1,9 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:test_offline_ml/core/constants/app_constants.dart';
-import 'package:test_offline_ml/core/services/speech_to_text_service.dart';
-import 'package:test_offline_ml/core/services/translation_service.dart';
+
+import '../../../core/constants/app_constants.dart';
+import '../../../core/services/speech_to_text_service.dart';
+import '../../../core/services/translation_service.dart';
 
 part 'check_system_state.dart';
 

@@ -1,10 +1,10 @@
 // lib/service_locator.dart
 
 import 'package:get_it/get_it.dart';
-import 'package:test_offline_ml/core/services/speech_to_text_service.dart';
-import 'package:test_offline_ml/feature/setting/cubit/settings_cubit.dart';
-import 'package:test_offline_ml/feature/text_translation/cubit/translation_cubit.dart';
-import 'package:test_offline_ml/feature/voice_translation/cubit/translator_cubit.dart'; // <-- إضافة جديدة
+import 'package:tarjoman_offline/core/services/speech_to_text_service.dart';
+import 'package:tarjoman_offline/feature/setting/cubit/settings_cubit.dart';
+import 'package:tarjoman_offline/feature/text_translation/cubit/translation_cubit.dart';
+import 'package:tarjoman_offline/feature/voice_translation/cubit/translator_cubit.dart'; // <-- إضافة جديدة
 
 import 'core/services/storage_service.dart';
 import 'core/services/translation_service.dart';
@@ -42,7 +42,7 @@ Future<void> setupLocator() async {
   );
 
   getIt.registerFactory<SettingsCubit>(
-    () => SettingsCubit(getIt<TranslationService>(), getIt<StorageService>()),
+    () => SettingsCubit(getIt<TranslationService>(), ),
   );
 
   // Initialize services that need it

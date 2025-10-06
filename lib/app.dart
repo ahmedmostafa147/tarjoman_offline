@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tarjoman_offline/feature/voice_translation/cubit/translator_cubit.dart'; // <-- إضافة جديدة
+
+import 'core/theme/cubit/theme_cubit.dart';
 import 'feature/setting/cubit/settings_cubit.dart';
 import 'feature/splash_screen/screen/splash_screen.dart';
 import 'feature/text_translation/cubit/translation_cubit.dart';
-import 'package:test_offline_ml/feature/voice_translation/cubit/translator_cubit.dart'; // <-- إضافة جديدة
-import 'core/theme/cubit/theme_cubit.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'service_locator.dart';
 
 class TranslatorApp extends StatelessWidget {

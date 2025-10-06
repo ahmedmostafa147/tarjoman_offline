@@ -3,8 +3,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_offline_ml/core/constants/supported_languages.dart';
-import 'package:test_offline_ml/feature/text_translation/cubit/translation_cubit.dart';
+import 'package:tarjoman_offline/core/constants/supported_languages.dart';
+import 'package:tarjoman_offline/feature/text_translation/cubit/translation_cubit.dart';
 
 import '../../../../core/theme/cubit/theme_cubit.dart';
 import '../cubit/settings_cubit.dart';
@@ -124,7 +124,7 @@ class _LanguageManagementSection extends StatelessWidget {
                   onDelete: () =>
                       context.read<SettingsCubit>().deleteModel(code),
                 );
-              }).toList(),
+              }),
             ],
           );
         }

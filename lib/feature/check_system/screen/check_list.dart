@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_offline_ml/feature/check_system/cubit/check_system_cubit.dart';
+
+import '../cubit/check_system_cubit.dart';
 
 class CheckList extends StatelessWidget {
   const CheckList({super.key});
@@ -61,7 +62,6 @@ class _CheckListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget icon;
-    Color iconColor;
 
     switch (status) {
       case CheckStatus.checking:
@@ -75,7 +75,6 @@ class _CheckListItem extends StatelessWidget {
             ),
           ),
         );
-        iconColor = Theme.of(context).colorScheme.primary;
         break;
       case CheckStatus.success:
         icon = Icon(
@@ -83,7 +82,6 @@ class _CheckListItem extends StatelessWidget {
           size: 24.sp,
           color: Colors.green.shade600,
         );
-        iconColor = Colors.green.shade600;
         break;
       case CheckStatus.failure:
         icon = Icon(
@@ -91,7 +89,6 @@ class _CheckListItem extends StatelessWidget {
           size: 24.sp,
           color: Colors.red.shade600,
         );
-        iconColor = Colors.red.shade600;
         break;
     }
 

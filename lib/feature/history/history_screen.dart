@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+
+import '../../../core/models/translation_model.dart';
 import '../../core/constants/supported_languages.dart';
 import '../setting/widget/history_list_view.dart';
 import '../text_translation/cubit/translation_cubit.dart';
-import '../../../core/models/translation_model.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
@@ -93,8 +94,9 @@ class _HistoryScreenState extends State<HistoryScreen>
           FilledButton(
             child: const Text('مسح'),
             onPressed: () {
-              if (tabIndex == 0)
+              if (tabIndex == 0) {
                 context.read<TranslationCubit>().clearHistory();
+              }
             },
           ),
         ],

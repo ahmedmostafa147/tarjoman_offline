@@ -2,11 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_offline_ml/shared/widgets/main_navigation.dart';
-
-import 'package:test_offline_ml/feature/splash_screen/widget/logo_animation.dart';
-import 'package:test_offline_ml/feature/splash_screen/widget/subtitle.dart';
-import 'package:test_offline_ml/feature/splash_screen/widget/title_animation.dart';
+import 'package:tarjoman_offline/feature/splash_screen/widget/logo_animation.dart';
+import 'package:tarjoman_offline/feature/splash_screen/widget/subtitle.dart';
+import 'package:tarjoman_offline/feature/splash_screen/widget/title_animation.dart';
+import 'package:tarjoman_offline/shared/widgets/main_navigation.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

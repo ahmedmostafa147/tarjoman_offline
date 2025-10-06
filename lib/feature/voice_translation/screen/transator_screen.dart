@@ -3,10 +3,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_offline_ml/core/constants/app_constants.dart';
-import 'package:test_offline_ml/feature/text_translation/cubit/translation_cubit.dart';
-import 'package:test_offline_ml/feature/text_translation/widgets/language_selector.dart';
-import 'package:test_offline_ml/feature/voice_translation/cubit/translator_cubit.dart';
+import 'package:tarjoman_offline/core/constants/app_constants.dart';
+import 'package:tarjoman_offline/feature/text_translation/cubit/translation_cubit.dart';
+import 'package:tarjoman_offline/feature/text_translation/widgets/language_selector.dart';
+import 'package:tarjoman_offline/feature/voice_translation/cubit/translator_cubit.dart';
 
 class TranslatorScreen extends StatelessWidget {
   const TranslatorScreen({super.key});
@@ -26,27 +26,48 @@ class TranslatorScreen extends StatelessWidget {
                   sourceLanguage: state.sourceLanguage,
                   targetLanguage: state.targetLanguage,
                   // We get the models from TranslationCubit to pass them down
-                  downloadedModels: context.select((TranslationCubit c) => (c.state as TranslationLoaded).downloadedModels),
-                  downloadingModels: context.select((TranslationCubit c) => (c.state as TranslationLoaded).downloadingModels),
-                  onSourceChanged: (lang) => context.read<TranslatorCubit>().setSourceLanguage(lang),
-                  onTargetChanged: (lang) => context.read<TranslatorCubit>().setTargetLanguage(lang),
-                  onSwitch: () => context.read<TranslatorCubit>().switchLanguages(),
-                  onDownload: (lang) => context.read<TranslationCubit>().downloadLanguageModel(lang),
+                  downloadedModels: context.select(
+                    (TranslationCubit c) =>
+                        (c.state as TranslationLoaded).downloadedModels,
+                  ),
+                  downloadingModels: context.select(
+                    (TranslationCubit c) =>
+                        (c.state as TranslationLoaded).downloadingModels,
+                  ),
+                  onSourceChanged: (lang) =>
+                      context.read<TranslatorCubit>().setSourceLanguage(lang),
+                  onTargetChanged: (lang) =>
+                      context.read<TranslatorCubit>().setTargetLanguage(lang),
+                  onSwitch: () =>
+                      context.read<TranslatorCubit>().switchLanguages(),
+                  onDownload: (lang) => context
+                      .read<TranslationCubit>()
+                      .downloadLanguageModel(lang),
                   themeColor: Theme.of(context).colorScheme.primary,
                 ),
                 SizedBox(height: 24.h),
-                
+
                 // Display for original and translated text
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      _TextDisplay(label: "النص الأصلي", text: state.originalText),
+                      _TextDisplay(
+                        label: "النص الأصلي",
+                        text: state.originalText,
+                      ),
                       Padding(
                         padding: EdgeInsets.symmetric(vertical: 20.h),
-                        child: Icon(Icons.arrow_downward_rounded, color: Colors.grey.shade400),
+                        child: Icon(
+                          Icons.arrow_downward_rounded,
+                          color: Colors.grey.shade400,
+                        ),
                       ),
-                      _TextDisplay(label: "الترجمة", text: state.translatedText, isTranslated: true),
+                      _TextDisplay(
+                        label: "الترجمة",
+                        text: state.translatedText,
+                        isTranslated: true,
+                      ),
                     ],
                   ),
                 ),
@@ -54,7 +75,8 @@ class TranslatorScreen extends StatelessWidget {
                 // Listening button
                 _ListenButton(
                   isListening: state.isListening,
-                  onTap: () => context.read<TranslatorCubit>().toggleListening(),
+                  onTap: () =>
+                      context.read<TranslatorCubit>().toggleListening(),
                 ),
                 SizedBox(height: 20.h),
               ],
@@ -71,7 +93,11 @@ class _TextDisplay extends StatelessWidget {
   final String text;
   final bool isTranslated;
 
-  const _TextDisplay({required this.label, required this.text, this.isTranslated = false});
+  const _TextDisplay({
+    required this.label,
+    required this.text,
+    this.isTranslated = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -80,14 +106,18 @@ class _TextDisplay extends StatelessWidget {
       children: [
         Text(
           label,
-          style: theme.textTheme.titleMedium?.copyWith(color: Colors.grey.shade500),
+          style: theme.textTheme.titleMedium?.copyWith(
+            color: Colors.grey.shade500,
+          ),
         ),
         SizedBox(height: 8.h),
         Text(
           text.isEmpty ? '...' : text,
           textAlign: TextAlign.center,
           style: isTranslated
-              ? theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)
+              ? theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                )
               : theme.textTheme.headlineSmall,
         ),
       ],
@@ -107,11 +137,15 @@ class _ListenButton extends StatelessWidget {
       onTap: onTap,
       child: CircleAvatar(
         radius: 40.r,
-        backgroundColor: isListening ? Colors.red.shade100 : Theme.of(context).colorScheme.primary.withOpacity(0.1),
+        backgroundColor: isListening
+            ? Colors.red.shade100
+            : Theme.of(context).colorScheme.primary.withOpacity(0.1),
         child: Icon(
           isListening ? Icons.stop_rounded : Icons.mic_none_rounded,
           size: 40.sp,
-          color: isListening ? Colors.red.shade700 : Theme.of(context).colorScheme.primary,
+          color: isListening
+              ? Colors.red.shade700
+              : Theme.of(context).colorScheme.primary,
         ),
       ),
     );

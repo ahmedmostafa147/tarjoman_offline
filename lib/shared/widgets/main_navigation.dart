@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:test_offline_ml/feature/check_system/screen/check_system_screen.dart';
+import '../../feature/check_system/screen/check_system_screen.dart';
 import '../../feature/history/history_screen.dart';
 import '../../feature/setting/screen/setting_screen.dart';
 import '../../feature/text_translation/screens/text_translation_screen.dart';
