@@ -1,16 +1,31 @@
-# test_offline_ml
+# Tarjoman Offline
 
-A new Flutter project.
+A Flutter-based offline translation application that works without internet connectivity.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- 🔠 Offline translation support
+- 📱 User-friendly interface
+- 🚀 Fast translation processing
+- 💾 No internet connection required
+- 🌍 Multiple language support
+- 📖 Text-to-text translation
+- 🔄 Automatic language detection
+- 📑 History of translations
+- ⭐ Favorite translations saving
 
-A few resources to get you started if this is your first Flutter project:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Project Structure
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+lib/
+  ├── models/        # Data models
+  ├── screens/       # UI screens
+  ├── services/      # Business logic
+  ├── utils/         # Helper functions
+  ├── widgets/       # Reusable widgets
+  └── main.dart      # Entry point
+```
+
+
+Last Updated: [Current Date]
