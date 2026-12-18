@@ -1,31 +1,21 @@
-# Tarjoman Offline
+# 🌐 Tarjoman Offline
 
-A Flutter-based offline translation application that works without internet connectivity.
+> Translate text with no internet. Language models are downloaded once and run on the phone.
 
 ## Features
+- On-device translation with Google ML Kit, works fully offline
+- Download language packs once, with a setup check screen
+- Listen to the translation (text-to-speech)
+- Translation history and share
 
-- 🔠 Offline translation support
-- 📱 User-friendly interface
-- 🚀 Fast translation processing
-- 💾 No internet connection required
-- 🌍 Multiple language support
-- 📖 Text-to-text translation
-- 🔄 Automatic language detection
-- 📑 History of translations
-- ⭐ Favorite translations saving
+## Tech
+Flutter · BLoC · google_mlkit_translation · flutter_tts · get_it
 
-
-## Project Structure
-
-```
-lib/
-  ├── models/        # Data models
-  ├── screens/       # UI screens
-  ├── services/      # Business logic
-  ├── utils/         # Helper functions
-  ├── widgets/       # Reusable widgets
-  └── main.dart      # Entry point
+## Run it
+```bash
+flutter pub get
+flutter run
 ```
 
-
-Last Updated: [Current Date]
+---
+Built by [Ahmed Mostafa](https://github.com/ahmedmostafa147)
