@@ -21,4 +21,4 @@ flutter run
 Language models are downloaded once; after that translation works offline.
 
 ---
-Built by [Ahmed Mostafa](https://github.com/ahmedmostafa147)
+Built by [Ahmed Mustafa](https://github.com/ahmedmostafa147)
